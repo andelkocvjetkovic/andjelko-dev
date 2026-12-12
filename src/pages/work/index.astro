@@ -68,7 +68,7 @@ const guides = [
   </header>
   <main>
     <div class="intro">
-      <p class="overline">Andjelko Cvjetkovic / Product engineer</p>
+      <p class="overline">{site.name} / {site.role}</p>
       <h1>Selected work</h1>
       <p>Explore products I helped build at Codepool, or <a href="#demos">try two interactive demos</a> of my approach to UX and data integrity.</p>
     </div>
@@ -167,7 +167,7 @@ const guides = [
         <div class="bottomline"><button id="edit" class="quiet">Simulate teammate edit</button><button id="apply" class="action">Apply import</button></div>
       </div>
     </section>
-    <footer><span>Andjelko Cvjetkovic · Product Engineer</span><a href={`mailto:${site.email}`}>{site.email}</a></footer>
+    <footer><span>{site.name} · {site.role}</span><a href={`mailto:${site.email}`}>{site.email}</a></footer>
   </main>
   <script>
     import '../../scripts/demos';

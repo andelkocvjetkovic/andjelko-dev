@@ -1,2 +1,3 @@
-# Local job search notes contain personal compensation targets.
-/search-plan.md
+# Keep personal drafts and local PDF exports out of version control.
+/*.md
+/*.pdf

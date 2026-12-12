@@ -1,26 +1,12 @@
 export const site = {
   name: 'Andjelko Cvjetkovic',
   role: 'Product Engineer',
-  workAuth: 'Remote · EU work authorization (Croatian citizen) · CET',
   email: 'andjelko.cvjetkovic@gmail.com',
   github: 'https://github.com/andelkocvjetkovic',
   linkedin: 'https://www.linkedin.com/in/andjelkocvjetkovic/',
   resumePdf: '/Andjelko-Cvjetkovic-Resume.pdf',
   resumeWeb: '/resume/',
 } as const;
-
-export type Project = {
-  slug: string;
-  color: string;
-  name: string;
-  kind: string;
-  summary: string;
-  stack: readonly string[];
-  image?: { src: string; alt: string; fit?: 'cover' | 'contain'; bg?: string };
-  caseStudy?: string;
-  live?: string;
-  note?: string;
-};
 
 export const runs = [
   {number: '01', slug: 'prototypes', name: 'Prototypes', color: '#217847',

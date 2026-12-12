@@ -4,9 +4,9 @@ import PisteHeader from '../components/PisteHeader.astro';
 import '../styles/piste-fonts.css';
 import '../styles/piste.css';
 import { site } from '../data/site';
-const title = 'Andjelko Cvjetkovic · Product Engineer';
+const title = `${site.name} · ${site.role}`;
 const shareImage = new URL('/images/social/andjelko-portfolio.png', Astro.site);
-const shareImageAlt = 'Andjelko Cvjetkovic — Product Engineer. Product interfaces, from design to production, with an illustrated mountain scene.';
+const shareImageAlt = `${site.name} — ${site.role}. Product interfaces, from design to production, with an illustrated mountain scene.`;
 const description = 'Product engineer based in Bosnia and Herzegovina. I design and build web applications with React, Node.js and PostgreSQL.';
 ---
 <!doctype html>

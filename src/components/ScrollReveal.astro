@@ -14,7 +14,7 @@
   });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const items = document.querySelectorAll<HTMLElement>([
-    '[data-reveal]', '.hero-copy > *', '.run-copy > *', '.run-image',
+    '[data-reveal]', '.hero-copy > *',
     '.about-heading > *', '.about-copy > *', '.contact-copy > *', '.contact > .socials',
   ].join(','));
   const observer = new IntersectionObserver(entries => {
