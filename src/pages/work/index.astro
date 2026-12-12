@@ -1,0 +1,176 @@
+---
+import '../../styles/piste-fonts.css';
+import '../../styles/work.css';
+import { site } from '../../data/site';
+const projects = [
+  {
+    title: 'Kamtřídit',
+    category: 'Recycling map',
+    description: 'I built the map and search interface. The list follows the visible area as you pan, and nearby markers split into individual collection points as you zoom in.',
+    stack: 'React · TypeScript · MapLibre GL JS',
+    href: 'https://www.kamtridit.cz/',
+    action: 'Explore the map',
+    preview: 'map',
+    alt: 'Recycling locations on a map of Prague beside a list of nearby collection points',
+  },
+  {
+    title: 'TableTap',
+    category: 'Restaurant operations',
+    description: 'I built the public site and took the admin app from prototype to production. I designed the review step where staff check AI-extracted menu items and prices against a photo.',
+    stack: 'SvelteKit · TypeScript · Astro',
+    href: 'https://www.table-tap.app/',
+    action: 'Visit the product site',
+    preview: 'restaurant',
+    alt: 'TableTap’s public website introducing its restaurant software',
+  },
+  {
+    title: 'Čistou přírodou',
+    category: 'Hiking and cycling guide',
+    description: 'I implemented the redesign and built the route experience. Editors import GPX tracks and add points of interest that visitors can explore on an interactive map.',
+    stack: 'React · TypeScript · MapLibre GL JS',
+    href: 'https://prirodou.samosebou.cz/',
+    action: 'Browse the routes',
+    preview: 'trails',
+    alt: 'Two hikers above the search filters on the Czech trail guide homepage',
+  },
+  {
+    title: 'BH-Passport',
+    category: 'Travel and tourism',
+    description: 'I rebuilt the travel site in Next.js and created a Sanity workspace so the agency can publish offers and update destination pages without a developer.',
+    stack: 'Next.js · TypeScript · Sanity',
+    href: 'https://www.bhpassport.ba/',
+    action: 'Explore destinations',
+    preview: 'travel',
+    alt: 'BH-Passport travel offers and a carousel of destinations',
+  },
+];
+const guides = [
+  { title: 'Blue hour on the ridge', area: 'North ridge', sky: '#a2c9ec', hill: '#527699', front: '#1d4265' },
+  { title: 'Wildflower loop', area: 'Pine meadows', sky: '#ffdcab', hill: '#9dac86', front: '#365e50' },
+  { title: 'A quiet trail to the lake', area: 'West shore', sky: '#c2dce1', hill: '#79a6ab', front: '#285568' },
+  { title: 'Last light at the lookout', area: 'High pass', sky: '#f6bca9', hill: '#b37e81', front: '#633f59' },
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Selected work · {site.name}</title>
+  <meta name="description" content="Explore web products I helped build and try two interactive demos using fictional data."/>
+  <link rel="icon" href="/favicon.svg"/>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand"><img src="/avatar.jpg" alt="" width="38" height="38"/>{site.name}</a>
+    <nav><a href="#demos">Demos</a><a href={site.resumePdf}>Résumé ↗</a><a href={`mailto:${site.email}`}>Contact</a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <p class="overline">Andjelko Cvjetkovic / Product engineer</p>
+      <h1>Selected work</h1>
+      <p>Explore products I helped build at Codepool, or <a href="#demos">try two interactive demos</a> of my approach to UX and data integrity.</p>
+    </div>
+    <section class="projects" aria-label="Public projects">
+      {projects.map((project, index) => (
+        <div class="project">
+          <a class="preview" href={project.href} target="_blank" rel="noopener noreferrer"
+             aria-label={`Open ${project.title} in a new tab`}>
+            <img src={`/images/selected/${project.preview}.webp`} alt={project.alt}
+              loading={index < 2 ? 'eager' : 'lazy'} />
+          </a>
+          <p class="overline">{project.category}</p>
+          <h2>{project.title}</h2>
+          <p>{project.description}</p>
+          <p class="stack">{project.stack}</p>
+          <a class="visit" href={project.href} target="_blank" rel="noopener noreferrer">
+            {project.action} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      ))}
+    </section>
+    <div class="demo-intro" id="demos">
+      <p class="overline">Interactive demos</p>
+      <h2>Try the workflows</h2>
+      <p>I rebuilt these examples with fictional trail guides. Changes stay in this tab.</p>
+    </div>
+    <noscript>Enable JavaScript to try the demos, or <a href={site.resumeWeb}>read my résumé</a>.</noscript>
+    <div class="switcher" role="group" aria-label="Work sample">
+      <button data-demo="review" aria-pressed="true"><span>01</span> Review queue</button>
+      <button data-demo="import" aria-pressed="false"><span>02</span> Import preview</button>
+    </div>
+    <section id="review" class="sample" aria-label="Review queue">
+      <div class="brief">
+        <h2>Four guides, two decisions.</h2>
+        <p>Two pairs of guides need the same edits. Switch to <strong>By decision</strong> to approve each pair together.</p>
+        <details open>
+          <summary>How I built it</summary>
+          <p>I used Claude Code to explore six UX changes in parallel Git branches in a day. These two layouts show the trade-off between scanning individual items and acting on a group.</p>
+        </details>
+        <details>
+          <summary>What I tested</summary>
+          <p>A group approval should affect only related tasks. Switching layouts should preserve progress. Try a failed load to see how an error differs from a finished queue.</p>
+        </details>
+        <a href="/Andjelko-Cvjetkovic-AI-UX-Case-Study.pdf">Read the one-page case study ↗</a>
+      </div>
+      <div class="desk">
+        <div class="topline"><h3>Guide reviews</h3><button class="quiet" id="reset">↺ Reset</button></div>
+        <div class="rail">
+          <div class="toggle" role="group" aria-label="Group reviews">
+            <button data-view="guide" aria-pressed="true">By guide</button>
+            <button data-view="decision" aria-pressed="false">By decision</button>
+          </div>
+          <span id="progress"></span>
+        </div>
+        <div id="queue">
+          {guides.map((guide,i) => (
+            <article data-guide={i}>
+              <svg viewBox="0 0 84 60" width="84" height="60" aria-hidden="true">
+                <rect width="84" height="60" fill={guide.sky}/>
+                <circle cx={i%2? 20:59} cy={13+i*2} r="9" fill="#ffefbe"/>
+                <path d="M0 35 16 26 24 31 43 10 64 34 76 23 84 31V60H0Z" fill={guide.hill}/>
+                <path d="M32 22 43 10 54 23 44 19 40 22 38 19Z" fill="#fff" opacity=".9"/>
+                <path d={i%2?'M0 49 34 40 58 44 84 33V60H0Z':'M0 32 30 42 53 49 84 38V60H0Z'} fill={guide.front}/>
+                <path d="M10 46l6-17 6 17h-5v5h-2v-5Zm55 0 5-14 5 14h-4v4h-2v-4Z" fill={guide.front}/>
+                <path d="M40 60q19-5 8-8t4-6" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
+              </svg>
+              <div><h4>{guide.title}</h4><p>{guide.area}</p></div>
+              <button class="action" data-approve={i}>Approve</button>
+            </article>
+          ))}
+        </div>
+        <p id="review-status" role="status"></p>
+        <div class="bottomline"><button class="quiet" id="undo" disabled>Undo last</button><button class="quiet" id="failure">Simulate failed load</button></div>
+      </div>
+    </section>
+    <section id="import" hidden class="sample" aria-label="Import preview">
+      <div class="brief">
+        <h2>Keep the newer edit.</h2>
+        <p>Preview a batch of trail distances. Simulate a teammate editing a route, then apply the import. Watch which rows change.</p>
+        <details open>
+          <summary>How I built it</summary>
+          <p>I built a bulk import workflow with an Express API and a review screen. A preview gives people a chance to check the data. A second check when saving protects edits made in the meantime.</p>
+        </details>
+        <details>
+          <summary>What I tested</summary>
+          <p>Repeated uploads should leave matching rows alone. A stale preview should never overwrite a newer edit. This browser demo simulates those checks locally.</p>
+        </details>
+      </div>
+      <div class="desk">
+        <div class="topline"><h3>Route distances</h3><button id="restart" class="quiet">↺ Reset</button></div>
+        <table>
+          <thead><tr><th>Route</th><th>Current</th><th>File</th><th>Status</th></tr></thead>
+          <tbody>{guides.map(guide=><tr><th scope="row">{guide.area}</th><td></td><td></td><td></td></tr>)}</tbody>
+        </table>
+        <p id="import-status" role="status"></p>
+        <div class="bottomline"><button id="edit" class="quiet">Simulate teammate edit</button><button id="apply" class="action">Apply import</button></div>
+      </div>
+    </section>
+    <footer><span>Andjelko Cvjetkovic · Product Engineer</span><a href={`mailto:${site.email}`}>{site.email}</a></footer>
+  </main>
+  <script>
+    import '../../scripts/demos';
+  </script>
+</body>
+</html>

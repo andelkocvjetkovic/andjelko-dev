@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Andjelko Cvjetkovic | AI-assisted UX prototyping</title>
+<style>
+@font-face{font-family:Inter;src:url(../public/fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(../public/fonts/inter-latin-700-normal.woff2)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{font:11pt/1.45 Inter,Arial,sans-serif;margin:0;color:#17283e;background:#edf2f7;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+main{width:210mm;margin:auto;background:white;padding:15mm 16mm 12mm}
+header,footer,.line{display:flex;justify-content:space-between;align-items:center}
+header,footer{font-size:9.5pt;font-weight:700;color:#195488}
+header{padding-bottom:11pt;border-bottom:2pt solid}
+footer{margin-top:17pt;border-top:1pt solid #c2cedb;padding-top:10pt}
+h1{font-size:26pt;line-height:1.14;letter-spacing:-.75pt;margin:19pt 0 10pt}
+h2{font-size:13pt;margin:15pt 0 4pt}
+p{margin:0 0 6pt}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12pt;margin-top:13pt}
+article{border-radius:7pt;background:#edf4fc;padding:12pt;color:#134676;font-size:10pt}
+article+article{background:#e7f6f1;color:#0e5a4a}
+h3{font-size:13pt;margin:0 0 5pt}
+.line{margin-top:5pt;background:white;padding:5pt 7pt;border-radius:3pt;min-height:23pt}
+.line b{font-size:9pt}
+small{font-size:8.6pt;color:#50657b;display:block;margin-top:6pt}
+a{text-decoration:none;color:inherit}
+@media screen and (max-width:760px){main{width:auto;padding:20px}.compare{grid-template-columns:1fr}header,footer{flex-wrap:wrap;gap:6px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Andjelko Cvjetkovic</span><span>Product engineering &nbsp; / &nbsp; UX prototyping</span></header>
+<h1>Which task would you pick first?</h1>
+<p>Imagine opening a work queue and finding a long list of tasks, each given equal weight. Some need a decision. Others repeat a question you could answer once. I wanted to see how different layouts would help someone decide where to start.</p>
+
+<h2>Six experiments in one day</h2>
+<p>I used two AI agents to check observations from a walkthrough against the code. I separated issues people encounter during setup from the friction they face every day.</p>
+<p>Then I ran six Claude Code agents in separate Git branches to explore changes to onboarding, labels, review and navigation. I could compare working React screens without having to finish or undo one design before trying the next.</p>
+
+<div class="compare">
+<article><h3>A &nbsp; By stage</h3>
+<p>What came in, what’s blocked and what can I finish?</p>
+<div class="line">New requests <b>8</b></div>
+<div class="line">Waiting for input <b>6</b></div>
+<div class="line">In progress <b>3</b></div>
+<div class="line">Ready to send <b>2</b></div>
+</article>
+<article><h3>B &nbsp; By decision</h3>
+<p>Which question could I answer once for several tasks?</p>
+<div class="line">Choose a format <b>4 tasks</b></div>
+<div class="line">Pick a date <b>2 tasks</b></div>
+<div class="line">Check copy <b>3 tasks</b></div>
+<div class="line">Send drafts <b>2 tasks</b></div>
+</article>
+</div>
+<small>Illustrative layouts recreated for this example. All labels and counts are fictional.</small>
+
+<h2>What I tested</h2>
+<p>The first prototype gave a broad view of the workday. The second combined repeated questions into one entry. I tested that related items appeared together and that unrelated decisions stayed separate.</p>
+<p>If a request fails, an empty queue can look like a finished day. I checked that the other sections stayed visible and that users could tell which section failed.</p>
+
+<h2>Where a second review helped</h2>
+<p>I asked a separate agent to review onboarding from a newcomer’s perspective. A step looked complete even when a prerequisite was missing. I added a direct link to finish setup and tested that the warning disappeared when the user completed it.</p>
+<footer><span>Andjelko Cvjetkovic</span><a href="mailto:andjelko.cvjetkovic@gmail.com">andjelko.cvjetkovic@gmail.com</a></footer>
+</main>
+</body>
+</html>

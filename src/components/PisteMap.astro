@@ -8,7 +8,7 @@ const colors = Object.fromEntries(runs.map((run) => [run.slug, run.color]));
 ---
 
 <div class="piste-map" data-piste>
-<svg class="piste-svg" role="group" aria-label="Project trails" viewBox="0 0 1440 900">
+<svg class="piste-svg" role="group" aria-label="Engineering skills" viewBox="0 0 1440 900">
       <g class="mountain-sky">
         <circle cx="1300" cy="104" r="42" fill="#F2CA70"/>
         <g fill="#FFFFFF" opacity=".6">
@@ -48,30 +48,30 @@ const colors = Object.fromEntries(runs.map((run) => [run.slug, run.color]));
         <path d="M1040 178 C 1090 240, 1150 290, 1130 380 S 1200 540, 1170 660 S 1210 820, 1190 900"/>
         <path d="M1040 178 C 1000 260, 1080 320, 1010 400 S 980 560, 1060 660 S 1120 820, 1080 900"/>
       </g>
-      <!-- Each trail and its signs share a project anchor. -->
-      <a class="trail-link trail-tt tour" href="#project-tabletap" aria-label="View TableTap project" tabindex="0">
+      <!-- Each trail and its signs share a skill anchor. -->
+      <a class="trail-link trail-tt tour" href="#skill-ai-tools" aria-label="View AI tools skills" tabindex="0">
         <path class="trail-hit run-tt tour" pathLength="1" d="M760 496 C 720 580, 800 660, 740 740 S 760 840, 720 900" fill="none" stroke="transparent" stroke-width="20"/>
-        <path class="run-tt tour" d="M760 496 C 720 580, 800 660, 740 740 S 760 840, 720 900" pathLength="1" fill="none" stroke={colors["tabletap"]} stroke-width="4" stroke-linecap="round"/>
-        <g class="named-signs" aria-hidden="true" font-family="JetBrains Mono" font-size="12"><g class="sign-tt tour"><rect x="692" y="728" width="96" height="24" rx="3" fill={colors["tabletap"]}/><text x="702" y="744" fill="#FFFFFF">04 TableTap</text></g></g>
-        <g class="number-signs" aria-hidden="true" font-family="JetBrains Mono" font-size="12"><g class="sign-tt tour"><circle cx="740" cy="740" r="21" fill={colors["tabletap"]} stroke="#FFFFFF" stroke-width="3"/><text x="740" y="747" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="500">04</text></g></g>
+        <path class="run-tt tour" d="M760 496 C 720 580, 800 660, 740 740 S 760 840, 720 900" pathLength="1" fill="none" stroke={colors["ai-tools"]} stroke-width="4" stroke-linecap="round"/>
+        <g class="named-signs" aria-hidden="true" font-family="JetBrains Mono" font-size="12"><g class="sign-tt tour"><rect x="692" y="728" width="96" height="24" rx="3" fill={colors["ai-tools"]}/><text x="702" y="744" fill="#FFFFFF">04 AI tools</text></g></g>
+        <g class="number-signs" aria-hidden="true" font-family="JetBrains Mono" font-size="12"><g class="sign-tt tour"><circle cx="740" cy="740" r="21" fill={colors["ai-tools"]} stroke="#FFFFFF" stroke-width="3"/><text x="740" y="747" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="500">04</text></g></g>
       </a>
-      <a class="trail-link trail-cb tour" href="#project-coffeebreak" aria-label="View CoffeeBreak project" tabindex="0">
+      <a class="trail-link trail-cb tour" href="#skill-backend" aria-label="View Backend skills" tabindex="0">
         <path class="trail-hit run-cb tour" pathLength="1" d="M1040 178 C 960 240, 900 300, 920 380 S 820 540, 860 660 S 800 820, 840 900" fill="none" stroke="transparent" stroke-width="20"/>
-        <path class="run-cb tour" d="M1040 178 C 960 240, 900 300, 920 380 S 820 540, 860 660 S 800 820, 840 900" pathLength="1" fill="none" stroke={colors["coffeebreak"]} stroke-width="4" stroke-linecap="round"/>
-        <g class="named-signs" aria-hidden="true" font-family="JetBrains Mono" font-size="12"><g class="sign-cb tour"><rect x="804" y="648" width="112" height="24" rx="3" fill={colors["coffeebreak"]}/><text x="814" y="664" fill="#FFFFFF">03 CoffeeBreak</text></g></g>
-        <g class="number-signs" aria-hidden="true" font-family="JetBrains Mono" font-size="12"><g class="sign-cb tour"><circle cx="860" cy="660" r="21" fill={colors["coffeebreak"]} stroke="#FFFFFF" stroke-width="3"/><text x="860" y="667" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="500">03</text></g></g>
+        <path class="run-cb tour" d="M1040 178 C 960 240, 900 300, 920 380 S 820 540, 860 660 S 800 820, 840 900" pathLength="1" fill="none" stroke={colors["backend"]} stroke-width="4" stroke-linecap="round"/>
+        <g class="named-signs" aria-hidden="true" font-family="JetBrains Mono" font-size="12"><g class="sign-cb tour"><rect x="804" y="648" width="112" height="24" rx="3" fill={colors["backend"]}/><text x="814" y="664" fill="#FFFFFF">03 Backend</text></g></g>
+        <g class="number-signs" aria-hidden="true" font-family="JetBrains Mono" font-size="12"><g class="sign-cb tour"><circle cx="860" cy="660" r="21" fill={colors["backend"]} stroke="#FFFFFF" stroke-width="3"/><text x="860" y="667" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="500">03</text></g></g>
       </a>
-      <a class="trail-link trail-cp tour" href="#project-cistou-prirodou" aria-label="View Čistou přírodou project" tabindex="0">
+      <a class="trail-link trail-cp tour" href="#skill-frontend" aria-label="View Frontend skills" tabindex="0">
         <path class="trail-hit run-cp tour" pathLength="1" d="M1040 178 C 1090 240, 1150 290, 1130 380 S 1200 540, 1170 660 S 1210 820, 1190 900" fill="none" stroke="transparent" stroke-width="20"/>
-        <path class="run-cp tour" d="M1040 178 C 1090 240, 1150 290, 1130 380 S 1200 540, 1170 660 S 1210 820, 1190 900" pathLength="1" fill="none" stroke={colors["cistou-prirodou"]} stroke-width="4" stroke-linecap="round"/>
-        <g class="named-signs" aria-hidden="true" font-family="JetBrains Mono" font-size="12"><g class="sign-cp tour"><rect x="1095" y="648" width="150" height="24" rx="3" fill={colors["cistou-prirodou"]}/><text x="1105" y="664" fill="#FFFFFF">02 Čistou přírodou</text></g></g>
-        <g class="number-signs" aria-hidden="true" font-family="JetBrains Mono" font-size="12"><g class="sign-cp tour"><circle cx="1170" cy="660" r="21" fill={colors["cistou-prirodou"]} stroke="#FFFFFF" stroke-width="3"/><text x="1170" y="667" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="500">02</text></g></g>
+        <path class="run-cp tour" d="M1040 178 C 1090 240, 1150 290, 1130 380 S 1200 540, 1170 660 S 1210 820, 1190 900" pathLength="1" fill="none" stroke={colors["frontend"]} stroke-width="4" stroke-linecap="round"/>
+        <g class="named-signs" aria-hidden="true" font-family="JetBrains Mono" font-size="12"><g class="sign-cp tour"><rect x="1095" y="648" width="150" height="24" rx="3" fill={colors["frontend"]}/><text x="1105" y="664" fill="#FFFFFF">02 Frontend</text></g></g>
+        <g class="number-signs" aria-hidden="true" font-family="JetBrains Mono" font-size="12"><g class="sign-cp tour"><circle cx="1170" cy="660" r="21" fill={colors["frontend"]} stroke="#FFFFFF" stroke-width="3"/><text x="1170" y="667" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="500">02</text></g></g>
       </a>
-      <a class="trail-link trail-kt tour" href="#project-kamtridit" aria-label="View Kamtřídit project" tabindex="0">
+      <a class="trail-link trail-kt tour" href="#skill-prototypes" aria-label="View Prototypes skills" tabindex="0">
         <path class="trail-hit run-kt tour" pathLength="1" d="M1040 178 C 1000 260, 1080 320, 1010 400 S 980 560, 1060 660 S 1120 820, 1080 900" fill="none" stroke="transparent" stroke-width="20"/>
-        <path class="run-kt tour" d="M1040 178 C 1000 260, 1080 320, 1010 400 S 980 560, 1060 660 S 1120 820, 1080 900" pathLength="1" fill="none" stroke={colors["kamtridit"]} stroke-width="4" stroke-linecap="round"/>
-        <g class="named-signs" aria-hidden="true" font-family="JetBrains Mono" font-size="12"><g class="sign-kt tour"><rect x="950" y="388" width="120" height="24" rx="3" fill={colors["kamtridit"]}/><text x="960" y="404" fill="#FFFFFF">01 Kamtřídit</text></g></g>
-        <g class="number-signs" aria-hidden="true" font-family="JetBrains Mono" font-size="12"><g class="sign-kt tour"><circle cx="1010" cy="400" r="21" fill={colors["kamtridit"]} stroke="#FFFFFF" stroke-width="3"/><text x="1010" y="407" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="500">01</text></g></g>
+        <path class="run-kt tour" d="M1040 178 C 1000 260, 1080 320, 1010 400 S 980 560, 1060 660 S 1120 820, 1080 900" pathLength="1" fill="none" stroke={colors["prototypes"]} stroke-width="4" stroke-linecap="round"/>
+        <g class="named-signs" aria-hidden="true" font-family="JetBrains Mono" font-size="12"><g class="sign-kt tour"><rect x="950" y="388" width="120" height="24" rx="3" fill={colors["prototypes"]}/><text x="960" y="404" fill="#FFFFFF">01 Prototypes</text></g></g>
+        <g class="number-signs" aria-hidden="true" font-family="JetBrains Mono" font-size="12"><g class="sign-kt tour"><circle cx="1010" cy="400" r="21" fill={colors["prototypes"]} stroke="#FFFFFF" stroke-width="3"/><text x="1010" y="407" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="500">01</text></g></g>
       </a>
       <g class="rider-tt tour">
           <g class="lean"><g class="rider-size">
@@ -136,12 +136,12 @@ const colors = Object.fromEntries(runs.map((run) => [run.slug, run.color]));
               <tspan x="1090">Hey, it’s me.</tspan>
               <tspan class="winter-story" x="1090" y="91">Let’s snowboard through</tspan>
               <tspan class="summer-story" x="1090" y="91">Let’s bike through</tspan>
-              <tspan x="1090" y="107">my projects.</tspan>
+              <tspan x="1090" y="107">how I work.</tspan>
             </text>
           </g>
           <g class="bye tour">
             <rect x="1080" y="68" width="160" height="42" rx="3" fill="#14202B"/>
-            <text x="1090" y="84" fill="#FFFFFF">Your turn.<tspan x="1090" dy="16">Explore the runs ↓</tspan></text>
+            <text x="1090" y="84" fill="#FFFFFF">Your turn.<tspan x="1090" dy="16">Explore my skills ↓</tspan></text>
           </g>
         </g>
       </g>
